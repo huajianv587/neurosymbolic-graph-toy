@@ -1,0 +1,1682 @@
+{
+  "disclaimer": "Fictional finite graph/grammar and synthetic scoring oracle only. No real molecules, chemistry data, or claims about PFAS degradation.",
+  "config": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "train_episodes": 2000,
+    "eval_episodes": 200,
+    "matched_total_oracle_budget": 2200,
+    "eval_epsilon": 0.1,
+    "violation_penalty": 5.0,
+    "policies": [
+      "random",
+      "constrained_random",
+      "unconstrained_q",
+      "penalty_q",
+      "neurosymbolic_q"
+    ]
+  },
+  "policies": {
+    "random": {
+      "per_seed": [
+        {
+          "seed": 11,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.02,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 9.0605,
+            "mean_valid_score": 10.45,
+            "best_valid_score": 13.7,
+            "best_raw_score": 20.2,
+            "unique_valid_count": 4,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.541587,
+            "mean_violations_per_graph": 4.335,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 128,
+              "C2_NO_VOLATILE_PAIR": 104,
+              "C3_GLYPH_ANCHOR": 94,
+              "C4_MODULATOR_BALANCE": 81,
+              "C5_MAX_DOUBLE_EDGES": 93,
+              "C6_RING_CLOSURE": 101
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.014091,
+            "top1_valid_score": 16.2,
+            "top10_valid_mean_score": 12.95,
+            "top10_valid_count": 10,
+            "total_unique_valid": 31,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1376,
+              "C2_NO_VOLATILE_PAIR": 1014,
+              "C3_GLYPH_ANCHOR": 1067,
+              "C4_MODULATOR_BALANCE": 879,
+              "C5_MAX_DOUBLE_EDGES": 928,
+              "C6_RING_CLOSURE": 1110
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.01,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 9.254,
+            "mean_valid_score": 10.3,
+            "best_valid_score": 11.0,
+            "best_raw_score": 19.5,
+            "unique_valid_count": 2,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.407407,
+            "mean_violations_per_graph": 4.3,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 129,
+              "C2_NO_VOLATILE_PAIR": 87,
+              "C3_GLYPH_ANCHOR": 93,
+              "C4_MODULATOR_BALANCE": 83,
+              "C5_MAX_DOUBLE_EDGES": 92,
+              "C6_RING_CLOSURE": 87
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.011818,
+            "top1_valid_score": 15.8,
+            "top10_valid_mean_score": 12.25,
+            "top10_valid_count": 10,
+            "total_unique_valid": 26,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1387,
+              "C2_NO_VOLATILE_PAIR": 1021,
+              "C3_GLYPH_ANCHOR": 1088,
+              "C4_MODULATOR_BALANCE": 882,
+              "C5_MAX_DOUBLE_EDGES": 898,
+              "C6_RING_CLOSURE": 1085
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.01,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 8.3255,
+            "mean_valid_score": 10.2,
+            "best_valid_score": 12.4,
+            "best_raw_score": 19.8,
+            "unique_valid_count": 2,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.636364,
+            "mean_violations_per_graph": 4.38,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 121,
+              "C2_NO_VOLATILE_PAIR": 97,
+              "C3_GLYPH_ANCHOR": 105,
+              "C4_MODULATOR_BALANCE": 82,
+              "C5_MAX_DOUBLE_EDGES": 81,
+              "C6_RING_CLOSURE": 98
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.01,
+            "top1_valid_score": 15.1,
+            "top10_valid_mean_score": 13.36,
+            "top10_valid_count": 10,
+            "total_unique_valid": 22,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1389,
+              "C2_NO_VOLATILE_PAIR": 1045,
+              "C3_GLYPH_ANCHOR": 1069,
+              "C4_MODULATOR_BALANCE": 894,
+              "C5_MAX_DOUBLE_EDGES": 944,
+              "C6_RING_CLOSURE": 1081
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.03,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 8.5465,
+            "mean_valid_score": 9.283333,
+            "best_valid_score": 16.5,
+            "best_raw_score": 18.4,
+            "unique_valid_count": 6,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.563638,
+            "mean_violations_per_graph": 3.95,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 124,
+              "C2_NO_VOLATILE_PAIR": 88,
+              "C3_GLYPH_ANCHOR": 90,
+              "C4_MODULATOR_BALANCE": 79,
+              "C5_MAX_DOUBLE_EDGES": 80,
+              "C6_RING_CLOSURE": 92
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.014091,
+            "top1_valid_score": 16.5,
+            "top10_valid_mean_score": 13.57,
+            "top10_valid_count": 10,
+            "total_unique_valid": 31,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1397,
+              "C2_NO_VOLATILE_PAIR": 1029,
+              "C3_GLYPH_ANCHOR": 1048,
+              "C4_MODULATOR_BALANCE": 892,
+              "C5_MAX_DOUBLE_EDGES": 938,
+              "C6_RING_CLOSURE": 1075
+            }
+          }
+        },
+        {
+          "seed": 55,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.02,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 9.301,
+            "mean_valid_score": 12.225,
+            "best_valid_score": 13.7,
+            "best_raw_score": 21.0,
+            "unique_valid_count": 4,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.552417,
+            "mean_violations_per_graph": 4.675,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 137,
+              "C2_NO_VOLATILE_PAIR": 101,
+              "C3_GLYPH_ANCHOR": 89,
+              "C4_MODULATOR_BALANCE": 89,
+              "C5_MAX_DOUBLE_EDGES": 93,
+              "C6_RING_CLOSURE": 95
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.015909,
+            "top1_valid_score": 14.8,
+            "top10_valid_mean_score": 13.71,
+            "top10_valid_count": 10,
+            "total_unique_valid": 35,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1395,
+              "C2_NO_VOLATILE_PAIR": 1021,
+              "C3_GLYPH_ANCHOR": 1034,
+              "C4_MODULATOR_BALANCE": 905,
+              "C5_MAX_DOUBLE_EDGES": 930,
+              "C6_RING_CLOSURE": 1093
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "eval": {
+          "validity_rate": {
+            "mean": 0.018,
+            "std": 0.007483,
+            "n": 5
+          },
+          "dead_end_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "mean_raw_score": {
+            "mean": 8.8975,
+            "std": 0.391627,
+            "n": 5
+          },
+          "mean_valid_score": {
+            "mean": 10.491667,
+            "std": 0.95792,
+            "n": 5
+          },
+          "best_valid_score": {
+            "mean": 13.46,
+            "std": 1.818351,
+            "n": 5
+          },
+          "best_raw_score": {
+            "mean": 19.78,
+            "std": 0.854166,
+            "n": 5
+          },
+          "unique_valid_count": {
+            "mean": 3.6,
+            "std": 1.496663,
+            "n": 5
+          },
+          "valid_uniqueness": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "valid_diversity_jaccard": {
+            "mean": 0.540283,
+            "std": 0.074272,
+            "n": 5
+          },
+          "mean_violations_per_graph": {
+            "mean": 4.328,
+            "std": 0.231011,
+            "n": 5
+          },
+          "greedy_score": {
+            "mean": null,
+            "std": null,
+            "n": 0
+          },
+          "greedy_valid_rate": {
+            "mean": null,
+            "std": null,
+            "n": 0
+          },
+          "violation_counts_by_rule_total": {
+            "C1_CAPACITY": 639,
+            "C2_NO_VOLATILE_PAIR": 477,
+            "C3_GLYPH_ANCHOR": 471,
+            "C4_MODULATOR_BALANCE": 414,
+            "C5_MAX_DOUBLE_EDGES": 439,
+            "C6_RING_CLOSURE": 473
+          }
+        },
+        "budget": {
+          "total_oracle_calls": {
+            "mean": 2200.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "overall_validity_rate": {
+            "mean": 0.013182,
+            "std": 0.002053,
+            "n": 5
+          },
+          "top1_valid_score": {
+            "mean": 15.68,
+            "std": 0.643117,
+            "n": 5
+          },
+          "top10_valid_mean_score": {
+            "mean": 13.168,
+            "std": 0.525829,
+            "n": 5
+          },
+          "top10_valid_count": {
+            "mean": 10.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "total_unique_valid": {
+            "mean": 29.0,
+            "std": 4.516636,
+            "n": 5
+          },
+          "total_violation_counts_by_rule_total": {
+            "C1_CAPACITY": 6944,
+            "C2_NO_VOLATILE_PAIR": 5130,
+            "C3_GLYPH_ANCHOR": 5306,
+            "C4_MODULATOR_BALANCE": 4452,
+            "C5_MAX_DOUBLE_EDGES": 4638,
+            "C6_RING_CLOSURE": 5444
+          }
+        }
+      }
+    },
+    "constrained_random": {
+      "per_seed": [
+        {
+          "seed": 11,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 10.6365,
+            "mean_valid_score": 10.6365,
+            "best_valid_score": 17.0,
+            "best_raw_score": 17.0,
+            "unique_valid_count": 198,
+            "valid_uniqueness": 0.99,
+            "valid_diversity_jaccard": 0.606875,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 18.5,
+            "top10_valid_mean_score": 17.83,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1871,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 10.542,
+            "mean_valid_score": 10.542,
+            "best_valid_score": 16.2,
+            "best_raw_score": 16.2,
+            "unique_valid_count": 198,
+            "valid_uniqueness": 0.99,
+            "valid_diversity_jaccard": 0.61069,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 18.0,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1847,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 10.5585,
+            "mean_valid_score": 10.5585,
+            "best_valid_score": 18.5,
+            "best_raw_score": 18.5,
+            "unique_valid_count": 195,
+            "valid_uniqueness": 0.975,
+            "valid_diversity_jaccard": 0.6031,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 17.88,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1865,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 10.5055,
+            "mean_valid_score": 10.5055,
+            "best_valid_score": 18.2,
+            "best_raw_score": 18.2,
+            "unique_valid_count": 196,
+            "valid_uniqueness": 0.98,
+            "valid_diversity_jaccard": 0.604991,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 18.5,
+            "top10_valid_mean_score": 17.7,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1870,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 55,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 10.547,
+            "mean_valid_score": 10.547,
+            "best_valid_score": 16.8,
+            "best_raw_score": 16.8,
+            "unique_valid_count": 199,
+            "valid_uniqueness": 0.995,
+            "valid_diversity_jaccard": 0.60416,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": null,
+            "greedy_score": null,
+            "greedy_signature": null
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.3,
+            "top10_valid_mean_score": 17.8,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1901,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "eval": {
+          "validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "dead_end_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "mean_raw_score": {
+            "mean": 10.5579,
+            "std": 0.043118,
+            "n": 5
+          },
+          "mean_valid_score": {
+            "mean": 10.5579,
+            "std": 0.043118,
+            "n": 5
+          },
+          "best_valid_score": {
+            "mean": 17.34,
+            "std": 0.870862,
+            "n": 5
+          },
+          "best_raw_score": {
+            "mean": 17.34,
+            "std": 0.870862,
+            "n": 5
+          },
+          "unique_valid_count": {
+            "mean": 197.2,
+            "std": 1.469694,
+            "n": 5
+          },
+          "valid_uniqueness": {
+            "mean": 0.986,
+            "std": 0.007348,
+            "n": 5
+          },
+          "valid_diversity_jaccard": {
+            "mean": 0.605963,
+            "std": 0.002667,
+            "n": 5
+          },
+          "mean_violations_per_graph": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "greedy_score": {
+            "mean": null,
+            "std": null,
+            "n": 0
+          },
+          "greedy_valid_rate": {
+            "mean": null,
+            "std": null,
+            "n": 0
+          },
+          "violation_counts_by_rule_total": {
+            "C1_CAPACITY": 0,
+            "C2_NO_VOLATILE_PAIR": 0,
+            "C3_GLYPH_ANCHOR": 0,
+            "C4_MODULATOR_BALANCE": 0,
+            "C5_MAX_DOUBLE_EDGES": 0,
+            "C6_RING_CLOSURE": 0
+          }
+        },
+        "budget": {
+          "total_oracle_calls": {
+            "mean": 2200.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "overall_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "top1_valid_score": {
+            "mean": 18.86,
+            "std": 0.313688,
+            "n": 5
+          },
+          "top10_valid_mean_score": {
+            "mean": 17.842,
+            "std": 0.098468,
+            "n": 5
+          },
+          "top10_valid_count": {
+            "mean": 10.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "total_unique_valid": {
+            "mean": 1870.8,
+            "std": 17.394252,
+            "n": 5
+          },
+          "total_violation_counts_by_rule_total": {
+            "C1_CAPACITY": 0,
+            "C2_NO_VOLATILE_PAIR": 0,
+            "C3_GLYPH_ANCHOR": 0,
+            "C4_MODULATOR_BALANCE": 0,
+            "C5_MAX_DOUBLE_EDGES": 0,
+            "C6_RING_CLOSURE": 0
+          }
+        }
+      }
+    },
+    "unconstrained_q": {
+      "per_seed": [
+        {
+          "seed": 11,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 15.075,
+            "mean_valid_score": null,
+            "best_valid_score": null,
+            "best_raw_score": 20.6,
+            "unique_valid_count": 0,
+            "valid_uniqueness": 0.0,
+            "valid_diversity_jaccard": 0.0,
+            "mean_violations_per_graph": 3.685,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 193,
+              "C2_NO_VOLATILE_PAIR": 29,
+              "C3_GLYPH_ANCHOR": 15,
+              "C4_MODULATOR_BALANCE": 21,
+              "C5_MAX_DOUBLE_EDGES": 146,
+              "C6_RING_CLOSURE": 52
+            },
+            "greedy_valid": false,
+            "greedy_score": 18.1,
+            "greedy_signature": "N:GGGMMR|E:0-1,0-3,1=2,2=4,3=4,3=5,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.010455,
+            "top1_valid_score": 16.2,
+            "top10_valid_mean_score": 14.38,
+            "top10_valid_count": 10,
+            "total_unique_valid": 22,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1699,
+              "C2_NO_VOLATILE_PAIR": 847,
+              "C3_GLYPH_ANCHOR": 659,
+              "C4_MODULATOR_BALANCE": 697,
+              "C5_MAX_DOUBLE_EDGES": 1217,
+              "C6_RING_CLOSURE": 893
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 19.771,
+            "mean_valid_score": null,
+            "best_valid_score": null,
+            "best_raw_score": 23.6,
+            "unique_valid_count": 0,
+            "valid_uniqueness": 0.0,
+            "valid_diversity_jaccard": 0.0,
+            "mean_violations_per_graph": 4.85,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 196,
+              "C2_NO_VOLATILE_PAIR": 17,
+              "C3_GLYPH_ANCHOR": 6,
+              "C4_MODULATOR_BALANCE": 11,
+              "C5_MAX_DOUBLE_EDGES": 193,
+              "C6_RING_CLOSURE": 19
+            },
+            "greedy_valid": false,
+            "greedy_score": 22.5,
+            "greedy_signature": "N:GGGMMR|E:0=1,0=3,1=4,2-3,2=4,2=5,4=5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.007273,
+            "top1_valid_score": 16.6,
+            "top10_valid_mean_score": 12.35,
+            "top10_valid_count": 10,
+            "total_unique_valid": 15,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1781,
+              "C2_NO_VOLATILE_PAIR": 855,
+              "C3_GLYPH_ANCHOR": 554,
+              "C4_MODULATOR_BALANCE": 599,
+              "C5_MAX_DOUBLE_EDGES": 1506,
+              "C6_RING_CLOSURE": 781
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 18.13,
+            "mean_valid_score": null,
+            "best_valid_score": null,
+            "best_raw_score": 21.8,
+            "unique_valid_count": 0,
+            "valid_uniqueness": 0.0,
+            "valid_diversity_jaccard": 0.0,
+            "mean_violations_per_graph": 7.54,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 195,
+              "C2_NO_VOLATILE_PAIR": 177,
+              "C3_GLYPH_ANCHOR": 7,
+              "C4_MODULATOR_BALANCE": 167,
+              "C5_MAX_DOUBLE_EDGES": 189,
+              "C6_RING_CLOSURE": 13
+            },
+            "greedy_valid": false,
+            "greedy_score": 19.6,
+            "greedy_signature": "N:GGGGRZ|E:0-4,0=5,1=2,1=3,2=4,3=5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.002273,
+            "top1_valid_score": 13.2,
+            "top10_valid_mean_score": 10.0,
+            "top10_valid_count": 5,
+            "total_unique_valid": 5,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1802,
+              "C2_NO_VOLATILE_PAIR": 1443,
+              "C3_GLYPH_ANCHOR": 625,
+              "C4_MODULATOR_BALANCE": 1288,
+              "C5_MAX_DOUBLE_EDGES": 1402,
+              "C6_RING_CLOSURE": 809
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 18.2025,
+            "mean_valid_score": null,
+            "best_valid_score": null,
+            "best_raw_score": 21.2,
+            "unique_valid_count": 0,
+            "valid_uniqueness": 0.0,
+            "valid_diversity_jaccard": 0.0,
+            "mean_violations_per_graph": 5.14,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 192,
+              "C2_NO_VOLATILE_PAIR": 40,
+              "C3_GLYPH_ANCHOR": 6,
+              "C4_MODULATOR_BALANCE": 30,
+              "C5_MAX_DOUBLE_EDGES": 187,
+              "C6_RING_CLOSURE": 11
+            },
+            "greedy_valid": false,
+            "greedy_score": 20.0,
+            "greedy_signature": "N:GGGMMR|E:0=1,0-2,0=4,1=2,1=5,2-3,2=5,3=4"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.014545,
+            "top1_valid_score": 17.4,
+            "top10_valid_mean_score": 15.39,
+            "top10_valid_count": 10,
+            "total_unique_valid": 31,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1777,
+              "C2_NO_VOLATILE_PAIR": 892,
+              "C3_GLYPH_ANCHOR": 531,
+              "C4_MODULATOR_BALANCE": 763,
+              "C5_MAX_DOUBLE_EDGES": 1453,
+              "C6_RING_CLOSURE": 678
+            }
+          }
+        },
+        {
+          "seed": 55,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.01,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 19.382,
+            "mean_valid_score": 10.75,
+            "best_valid_score": 14.5,
+            "best_raw_score": 23.4,
+            "unique_valid_count": 2,
+            "valid_uniqueness": 1.0,
+            "valid_diversity_jaccard": 0.71875,
+            "mean_violations_per_graph": 7.135,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 187,
+              "C2_NO_VOLATILE_PAIR": 190,
+              "C3_GLYPH_ANCHOR": 6,
+              "C4_MODULATOR_BALANCE": 62,
+              "C5_MAX_DOUBLE_EDGES": 176,
+              "C6_RING_CLOSURE": 30
+            },
+            "greedy_valid": false,
+            "greedy_score": 23.4,
+            "greedy_signature": "N:GGMMRZ|E:0=2,0=3,1=2,1=3,1-5,3=4,3=5,4=5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.016364,
+            "top1_valid_score": 18.2,
+            "top10_valid_mean_score": 16.17,
+            "top10_valid_count": 10,
+            "total_unique_valid": 29,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1709,
+              "C2_NO_VOLATILE_PAIR": 1601,
+              "C3_GLYPH_ANCHOR": 606,
+              "C4_MODULATOR_BALANCE": 1106,
+              "C5_MAX_DOUBLE_EDGES": 1383,
+              "C6_RING_CLOSURE": 843
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "eval": {
+          "validity_rate": {
+            "mean": 0.002,
+            "std": 0.004,
+            "n": 5
+          },
+          "dead_end_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "mean_raw_score": {
+            "mean": 18.1121,
+            "std": 1.649064,
+            "n": 5
+          },
+          "mean_valid_score": {
+            "mean": 10.75,
+            "std": 0.0,
+            "n": 1
+          },
+          "best_valid_score": {
+            "mean": 14.5,
+            "std": 0.0,
+            "n": 1
+          },
+          "best_raw_score": {
+            "mean": 22.12,
+            "std": 1.19063,
+            "n": 5
+          },
+          "unique_valid_count": {
+            "mean": 0.4,
+            "std": 0.8,
+            "n": 5
+          },
+          "valid_uniqueness": {
+            "mean": 0.2,
+            "std": 0.4,
+            "n": 5
+          },
+          "valid_diversity_jaccard": {
+            "mean": 0.14375,
+            "std": 0.2875,
+            "n": 5
+          },
+          "mean_violations_per_graph": {
+            "mean": 5.67,
+            "std": 1.451665,
+            "n": 5
+          },
+          "greedy_score": {
+            "mean": 20.72,
+            "std": 1.948743,
+            "n": 5
+          },
+          "greedy_valid_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "violation_counts_by_rule_total": {
+            "C1_CAPACITY": 963,
+            "C2_NO_VOLATILE_PAIR": 453,
+            "C3_GLYPH_ANCHOR": 40,
+            "C4_MODULATOR_BALANCE": 291,
+            "C5_MAX_DOUBLE_EDGES": 891,
+            "C6_RING_CLOSURE": 125
+          }
+        },
+        "budget": {
+          "total_oracle_calls": {
+            "mean": 2200.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "overall_validity_rate": {
+            "mean": 0.010182,
+            "std": 0.005066,
+            "n": 5
+          },
+          "top1_valid_score": {
+            "mean": 16.32,
+            "std": 1.704582,
+            "n": 5
+          },
+          "top10_valid_mean_score": {
+            "mean": 13.658,
+            "std": 2.232625,
+            "n": 5
+          },
+          "top10_valid_count": {
+            "mean": 9.0,
+            "std": 2.0,
+            "n": 5
+          },
+          "total_unique_valid": {
+            "mean": 20.4,
+            "std": 9.541488,
+            "n": 5
+          },
+          "total_violation_counts_by_rule_total": {
+            "C1_CAPACITY": 8768,
+            "C2_NO_VOLATILE_PAIR": 5638,
+            "C3_GLYPH_ANCHOR": 2975,
+            "C4_MODULATOR_BALANCE": 4453,
+            "C5_MAX_DOUBLE_EDGES": 6961,
+            "C6_RING_CLOSURE": 4004
+          }
+        }
+      }
+    },
+    "penalty_q": {
+      "per_seed": [
+        {
+          "seed": 11,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.58,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 15.8035,
+            "mean_valid_score": 17.201724,
+            "best_valid_score": 17.6,
+            "best_raw_score": 20.1,
+            "unique_valid_count": 6,
+            "valid_uniqueness": 0.051724,
+            "valid_diversity_jaccard": 0.469697,
+            "mean_violations_per_graph": 1.155,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 68,
+              "C2_NO_VOLATILE_PAIR": 16,
+              "C3_GLYPH_ANCHOR": 9,
+              "C4_MODULATOR_BALANCE": 11,
+              "C5_MAX_DOUBLE_EDGES": 45,
+              "C6_RING_CLOSURE": 20
+            },
+            "greedy_valid": true,
+            "greedy_score": 17.6,
+            "greedy_signature": "N:GGGMMR|E:0-2,0-4,1-3,1-5,2=3,4=5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.186364,
+            "top1_valid_score": 18.5,
+            "top10_valid_mean_score": 17.53,
+            "top10_valid_count": 10,
+            "total_unique_valid": 101,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1212,
+              "C2_NO_VOLATILE_PAIR": 674,
+              "C3_GLYPH_ANCHOR": 582,
+              "C4_MODULATOR_BALANCE": 525,
+              "C5_MAX_DOUBLE_EDGES": 682,
+              "C6_RING_CLOSURE": 737
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.585,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 14.3325,
+            "mean_valid_score": 15.406838,
+            "best_valid_score": 18.2,
+            "best_raw_score": 19.3,
+            "unique_valid_count": 18,
+            "valid_uniqueness": 0.153846,
+            "valid_diversity_jaccard": 0.465903,
+            "mean_violations_per_graph": 0.69,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 54,
+              "C2_NO_VOLATILE_PAIR": 6,
+              "C3_GLYPH_ANCHOR": 6,
+              "C4_MODULATOR_BALANCE": 5,
+              "C5_MAX_DOUBLE_EDGES": 17,
+              "C6_RING_CLOSURE": 30
+            },
+            "greedy_valid": true,
+            "greedy_score": 16.2,
+            "greedy_signature": "N:GGGGMR|E:0-3,1-3,1-4,2=4,2-5,3-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.180455,
+            "top1_valid_score": 18.2,
+            "top10_valid_mean_score": 16.82,
+            "top10_valid_count": 10,
+            "total_unique_valid": 99,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1155,
+              "C2_NO_VOLATILE_PAIR": 624,
+              "C3_GLYPH_ANCHOR": 580,
+              "C4_MODULATOR_BALANCE": 519,
+              "C5_MAX_DOUBLE_EDGES": 682,
+              "C6_RING_CLOSURE": 803
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.68,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 16.5725,
+            "mean_valid_score": 17.630147,
+            "best_valid_score": 19.0,
+            "best_raw_score": 22.6,
+            "unique_valid_count": 19,
+            "valid_uniqueness": 0.139706,
+            "valid_diversity_jaccard": 0.428577,
+            "mean_violations_per_graph": 0.77,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 48,
+              "C2_NO_VOLATILE_PAIR": 12,
+              "C3_GLYPH_ANCHOR": 7,
+              "C4_MODULATOR_BALANCE": 7,
+              "C5_MAX_DOUBLE_EDGES": 10,
+              "C6_RING_CLOSURE": 15
+            },
+            "greedy_valid": true,
+            "greedy_score": 18.2,
+            "greedy_signature": "N:GGGMMR|E:0-3,0-4,1-3,1-5,2=4,2-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.224091,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 17.91,
+            "top10_valid_count": 10,
+            "total_unique_valid": 156,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1159,
+              "C2_NO_VOLATILE_PAIR": 646,
+              "C3_GLYPH_ANCHOR": 521,
+              "C4_MODULATOR_BALANCE": 512,
+              "C5_MAX_DOUBLE_EDGES": 646,
+              "C6_RING_CLOSURE": 702
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.675,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 14.2935,
+            "mean_valid_score": 15.128889,
+            "best_valid_score": 18.2,
+            "best_raw_score": 19.3,
+            "unique_valid_count": 17,
+            "valid_uniqueness": 0.125926,
+            "valid_diversity_jaccard": 0.462812,
+            "mean_violations_per_graph": 0.785,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 35,
+              "C2_NO_VOLATILE_PAIR": 19,
+              "C3_GLYPH_ANCHOR": 12,
+              "C4_MODULATOR_BALANCE": 10,
+              "C5_MAX_DOUBLE_EDGES": 17,
+              "C6_RING_CLOSURE": 27
+            },
+            "greedy_valid": true,
+            "greedy_score": 15.6,
+            "greedy_signature": "N:GGMMMR|E:0-2,0-3,1-2,1=5,3=4,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.205909,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 17.86,
+            "top10_valid_count": 10,
+            "total_unique_valid": 128,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1122,
+              "C2_NO_VOLATILE_PAIR": 663,
+              "C3_GLYPH_ANCHOR": 551,
+              "C4_MODULATOR_BALANCE": 497,
+              "C5_MAX_DOUBLE_EDGES": 683,
+              "C6_RING_CLOSURE": 772
+            }
+          }
+        },
+        {
+          "seed": 55,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 0.605,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 14.4815,
+            "mean_valid_score": 15.059504,
+            "best_valid_score": 16.2,
+            "best_raw_score": 20.6,
+            "unique_valid_count": 18,
+            "valid_uniqueness": 0.14876,
+            "valid_diversity_jaccard": 0.483301,
+            "mean_violations_per_graph": 0.79,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 48,
+              "C2_NO_VOLATILE_PAIR": 18,
+              "C3_GLYPH_ANCHOR": 3,
+              "C4_MODULATOR_BALANCE": 12,
+              "C5_MAX_DOUBLE_EDGES": 21,
+              "C6_RING_CLOSURE": 41
+            },
+            "greedy_valid": true,
+            "greedy_score": 15.8,
+            "greedy_signature": "N:GGMMMR|E:0-3,0-4,1=2,1-4,3=5,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 0.165455,
+            "top1_valid_score": 17.6,
+            "top10_valid_mean_score": 16.49,
+            "top10_valid_count": 10,
+            "total_unique_valid": 107,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 1227,
+              "C2_NO_VOLATILE_PAIR": 636,
+              "C3_GLYPH_ANCHOR": 567,
+              "C4_MODULATOR_BALANCE": 530,
+              "C5_MAX_DOUBLE_EDGES": 755,
+              "C6_RING_CLOSURE": 757
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "eval": {
+          "validity_rate": {
+            "mean": 0.625,
+            "std": 0.043704,
+            "n": 5
+          },
+          "dead_end_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "mean_raw_score": {
+            "mean": 15.0967,
+            "std": 0.92576,
+            "n": 5
+          },
+          "mean_valid_score": {
+            "mean": 16.08542,
+            "std": 1.100931,
+            "n": 5
+          },
+          "best_valid_score": {
+            "mean": 17.84,
+            "std": 0.932952,
+            "n": 5
+          },
+          "best_raw_score": {
+            "mean": 20.38,
+            "std": 1.215566,
+            "n": 5
+          },
+          "unique_valid_count": {
+            "mean": 15.6,
+            "std": 4.841487,
+            "n": 5
+          },
+          "valid_uniqueness": {
+            "mean": 0.123992,
+            "std": 0.037358,
+            "n": 5
+          },
+          "valid_diversity_jaccard": {
+            "mean": 0.462058,
+            "std": 0.018144,
+            "n": 5
+          },
+          "mean_violations_per_graph": {
+            "mean": 0.838,
+            "std": 0.162561,
+            "n": 5
+          },
+          "greedy_score": {
+            "mean": 16.68,
+            "std": 1.032279,
+            "n": 5
+          },
+          "greedy_valid_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "violation_counts_by_rule_total": {
+            "C1_CAPACITY": 253,
+            "C2_NO_VOLATILE_PAIR": 71,
+            "C3_GLYPH_ANCHOR": 37,
+            "C4_MODULATOR_BALANCE": 45,
+            "C5_MAX_DOUBLE_EDGES": 110,
+            "C6_RING_CLOSURE": 133
+          }
+        },
+        "budget": {
+          "total_oracle_calls": {
+            "mean": 2200.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "overall_validity_rate": {
+            "mean": 0.192455,
+            "std": 0.020455,
+            "n": 5
+          },
+          "top1_valid_score": {
+            "mean": 18.46,
+            "std": 0.527636,
+            "n": 5
+          },
+          "top10_valid_mean_score": {
+            "mean": 17.322,
+            "std": 0.569681,
+            "n": 5
+          },
+          "top10_valid_count": {
+            "mean": 10.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "total_unique_valid": {
+            "mean": 118.2,
+            "std": 21.516505,
+            "n": 5
+          },
+          "total_violation_counts_by_rule_total": {
+            "C1_CAPACITY": 5875,
+            "C2_NO_VOLATILE_PAIR": 3243,
+            "C3_GLYPH_ANCHOR": 2801,
+            "C4_MODULATOR_BALANCE": 2583,
+            "C5_MAX_DOUBLE_EDGES": 3448,
+            "C6_RING_CLOSURE": 3771
+          }
+        }
+      }
+    },
+    "neurosymbolic_q": {
+      "per_seed": [
+        {
+          "seed": 11,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 17.1915,
+            "mean_valid_score": 17.1915,
+            "best_valid_score": 19.0,
+            "best_raw_score": 19.0,
+            "unique_valid_count": 41,
+            "valid_uniqueness": 0.205,
+            "valid_diversity_jaccard": 0.456319,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": true,
+            "greedy_score": 18.2,
+            "greedy_signature": "N:GGGGMR|E:0-1,0-2,1-4,2=5,3-4,3=5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 18.34,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1129,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 22,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 16.903,
+            "mean_valid_score": 16.903,
+            "best_valid_score": 18.2,
+            "best_raw_score": 18.2,
+            "unique_valid_count": 36,
+            "valid_uniqueness": 0.18,
+            "valid_diversity_jaccard": 0.471828,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": true,
+            "greedy_score": 18.2,
+            "greedy_signature": "N:GGGGMR|E:0-1,0-5,1=4,2=3,2-4,3-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 18.34,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1098,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 33,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 16.516,
+            "mean_valid_score": 16.516,
+            "best_valid_score": 17.6,
+            "best_raw_score": 17.6,
+            "unique_valid_count": 37,
+            "valid_uniqueness": 0.185,
+            "valid_diversity_jaccard": 0.50039,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": true,
+            "greedy_score": 17.6,
+            "greedy_signature": "N:GGGMMR|E:0-1,0-5,1=3,2-3,2=4,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.3,
+            "top10_valid_mean_score": 18.24,
+            "top10_valid_count": 10,
+            "total_unique_valid": 1096,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 16.374,
+            "mean_valid_score": 16.374,
+            "best_valid_score": 17.7,
+            "best_raw_score": 17.7,
+            "unique_valid_count": 35,
+            "valid_uniqueness": 0.175,
+            "valid_diversity_jaccard": 0.414436,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": true,
+            "greedy_score": 17.7,
+            "greedy_signature": "N:GGMMRZ|E:0=2,0-3,1-3,1=4,2-5,3-4,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 18.2,
+            "top10_valid_mean_score": 17.64,
+            "top10_valid_count": 10,
+            "total_unique_valid": 993,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        },
+        {
+          "seed": 55,
+          "eval": {
+            "num_episodes": 200,
+            "validity_rate": 1.0,
+            "dead_end_rate": 0.0,
+            "mean_raw_score": 16.4105,
+            "mean_valid_score": 16.4105,
+            "best_valid_score": 17.4,
+            "best_raw_score": 17.4,
+            "unique_valid_count": 31,
+            "valid_uniqueness": 0.155,
+            "valid_diversity_jaccard": 0.426356,
+            "mean_violations_per_graph": 0.0,
+            "violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            },
+            "greedy_valid": true,
+            "greedy_score": 17.4,
+            "greedy_signature": "N:GGMMRZ|E:0-2,0=3,1=2,1-4,3-5,4-5"
+          },
+          "budget": {
+            "total_oracle_calls": 2200,
+            "overall_validity_rate": 1.0,
+            "top1_valid_score": 19.0,
+            "top10_valid_mean_score": 17.68,
+            "top10_valid_count": 10,
+            "total_unique_valid": 926,
+            "total_violation_counts_by_rule": {
+              "C1_CAPACITY": 0,
+              "C2_NO_VOLATILE_PAIR": 0,
+              "C3_GLYPH_ANCHOR": 0,
+              "C4_MODULATOR_BALANCE": 0,
+              "C5_MAX_DOUBLE_EDGES": 0,
+              "C6_RING_CLOSURE": 0
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "eval": {
+          "validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "dead_end_rate": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "mean_raw_score": {
+            "mean": 16.679,
+            "std": 0.317653,
+            "n": 5
+          },
+          "mean_valid_score": {
+            "mean": 16.679,
+            "std": 0.317653,
+            "n": 5
+          },
+          "best_valid_score": {
+            "mean": 17.98,
+            "std": 0.574108,
+            "n": 5
+          },
+          "best_raw_score": {
+            "mean": 17.98,
+            "std": 0.574108,
+            "n": 5
+          },
+          "unique_valid_count": {
+            "mean": 36.0,
+            "std": 3.224903,
+            "n": 5
+          },
+          "valid_uniqueness": {
+            "mean": 0.18,
+            "std": 0.016125,
+            "n": 5
+          },
+          "valid_diversity_jaccard": {
+            "mean": 0.453866,
+            "std": 0.030999,
+            "n": 5
+          },
+          "mean_violations_per_graph": {
+            "mean": 0.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "greedy_score": {
+            "mean": 17.82,
+            "std": 0.324962,
+            "n": 5
+          },
+          "greedy_valid_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "violation_counts_by_rule_total": {
+            "C1_CAPACITY": 0,
+            "C2_NO_VOLATILE_PAIR": 0,
+            "C3_GLYPH_ANCHOR": 0,
+            "C4_MODULATOR_BALANCE": 0,
+            "C5_MAX_DOUBLE_EDGES": 0,
+            "C6_RING_CLOSURE": 0
+          }
+        },
+        "budget": {
+          "total_oracle_calls": {
+            "mean": 2200.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "overall_validity_rate": {
+            "mean": 1.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "top1_valid_score": {
+            "mean": 18.9,
+            "std": 0.368782,
+            "n": 5
+          },
+          "top10_valid_mean_score": {
+            "mean": 18.048,
+            "std": 0.319149,
+            "n": 5
+          },
+          "top10_valid_count": {
+            "mean": 10.0,
+            "std": 0.0,
+            "n": 5
+          },
+          "total_unique_valid": {
+            "mean": 1048.4,
+            "std": 76.515619,
+            "n": 5
+          },
+          "total_violation_counts_by_rule_total": {
+            "C1_CAPACITY": 0,
+            "C2_NO_VOLATILE_PAIR": 0,
+            "C3_GLYPH_ANCHOR": 0,
+            "C4_MODULATOR_BALANCE": 0,
+            "C5_MAX_DOUBLE_EDGES": 0,
+            "C6_RING_CLOSURE": 0
+          }
+        }
+      }
+    }
+  },
+  "sample_trace": "=== Explanation Trace | policy=neurosymbolic_q | seed=11 ===\n[Step 0] focus=0(R) stack=[0] | nodes=[0:R] | edges=[(none)]\n  Allowed (7): ['ADD_L_1', 'ADD_L_2', 'ADD_G_1', 'ADD_G_2', 'ADD_M_1', 'ADD_M_2', 'ADD_Z_1']\n  Pruned  (2):\n    - ADD_Z_2: C2_NO_VOLATILE_PAIR: Forbidden double brace (=) incident to Volatile Z on edge 0=1.\n    - STOP: C3_GLYPH_ANCHOR: Glyph anchor requirement failed: has 1 nodes (need >= 4) and contains no Glyph (G) node.; C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : ADD_G_2 (greedy_q(Q=15.984))\n[Step 1] focus=1(G) stack=[0, 1] | nodes=[0:R, 1:G] | edges=[0(R)=1(G)]\n  Allowed (5): ['ADD_L_1', 'ADD_G_1', 'ADD_M_1', 'ADD_Z_1', 'BACKTRACK']\n  Pruned  (5):\n    - ADD_L_2: C1_CAPACITY: Node 1(G) load 4 exceeds capacity 3.\n    - ADD_G_2: C1_CAPACITY: Node 1(G) load 4 exceeds capacity 3.\n    - ADD_M_2: C1_CAPACITY: Node 1(G) load 4 exceeds capacity 3.\n    - ADD_Z_2: C1_CAPACITY: Node 1(G) load 4 exceeds capacity 3.; C2_NO_VOLATILE_PAIR: Forbidden double brace (=) incident to Volatile Z on edge 1=2.\n    - STOP: C3_GLYPH_ANCHOR: Glyph anchor requirement failed: has 2 nodes (need >= 4).; C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : ADD_M_1 (greedy_q(Q=16.141))\n[Step 2] focus=2(M) stack=[0, 1, 2] | nodes=[0:R, 1:G, 2:M] | edges=[0(R)=1(G), 1(G)-2(M)]\n  Allowed (9): ['ADD_L_1', 'ADD_L_2', 'ADD_G_1', 'ADD_G_2', 'ADD_M_1', 'ADD_M_2', 'ADD_Z_1', 'CLOSE_CYCLE_1', 'BACKTRACK']\n  Pruned  (3):\n    - ADD_Z_2: C2_NO_VOLATILE_PAIR: Forbidden double brace (=) incident to Volatile Z on edge 2=3.\n    - CLOSE_CYCLE_2: C1_CAPACITY: no node on focus stack has remaining capacity >= 1 to satisfy pending terminal rules.\n    - STOP: C3_GLYPH_ANCHOR: Glyph anchor requirement failed: has 3 nodes (need >= 4).; C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : ADD_G_1 (greedy_q(Q=17.174))\n[Step 3] focus=3(G) stack=[0, 1, 2, 3] | nodes=[0:R, 1:G, 2:M, 3:G] | edges=[0(R)=1(G), 1(G)-2(M), 2(M)-3(G)]\n  Allowed (10): ['ADD_L_1', 'ADD_L_2', 'ADD_G_1', 'ADD_G_2', 'ADD_M_1', 'ADD_M_2', 'ADD_Z_1', 'CLOSE_CYCLE_1', 'CLOSE_CYCLE_2', 'BACKTRACK']\n  Pruned  (2):\n    - ADD_Z_2: C2_NO_VOLATILE_PAIR: Forbidden double brace (=) incident to Volatile Z on edge 3=4.\n    - STOP: C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : ADD_G_1 (greedy_q(Q=17.396))\n[Step 4] focus=4(G) stack=[0, 1, 2, 3, 4] | nodes=[0:R, 1:G, 2:M, 3:G, 4:G] | edges=[0(R)=1(G), 1(G)-2(M), 2(M)-3(G), 3(G)-4(G)]\n  Allowed (9): ['ADD_L_1', 'ADD_L_2', 'ADD_G_1', 'ADD_G_2', 'ADD_M_1', 'ADD_M_2', 'CLOSE_CYCLE_1', 'CLOSE_CYCLE_2', 'BACKTRACK']\n  Pruned  (3):\n    - ADD_Z_1: LOOKAHEAD: no valid completion exists within 3 remaining step(s).\n    - ADD_Z_2: C2_NO_VOLATILE_PAIR: Forbidden double brace (=) incident to Volatile Z on edge 4=5.\n    - STOP: C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : ADD_G_1 (greedy_q(Q=17.689))\n[Step 5] focus=5(G) stack=[0, 1, 2, 3, 4, 5] | nodes=[0:R, 1:G, 2:M, 3:G, 4:G, 5:G] | edges=[0(R)=1(G), 1(G)-2(M), 2(M)-3(G), 3(G)-4(G), 4(G)-5(G)]\n  Allowed (3): ['CLOSE_CYCLE_1', 'CLOSE_CYCLE_2', 'BACKTRACK']\n  Pruned  (1):\n    - STOP: C6_RING_CLOSURE: Graph is acyclic; at least one closed ring is required.\n  Chosen  : CLOSE_CYCLE_2 (greedy_q(Q=17.725))\n[Step 6] focus=5(G) stack=[0, 1, 2, 3, 4, 5] | nodes=[0:R, 1:G, 2:M, 3:G, 4:G, 5:G] | edges=[0(R)=1(G), 0(R)=5(G), 1(G)-2(M), 2(M)-3(G), 3(G)-4(G), 4(G)-5(G)]\n  Allowed (2): ['BACKTRACK', 'STOP']\n  Pruned  (2):\n    - CLOSE_CYCLE_1: C1_CAPACITY: Node 1(G) load 4 exceeds capacity 3.; C1_CAPACITY: Node 5(G) load 4 exceeds capacity 3.\n    - CLOSE_CYCLE_2: C1_CAPACITY: Node 1(G) load 5 exceeds capacity 3.; C1_CAPACITY: Node 5(G) load 5 exceeds capacity 3.; C5_MAX_DOUBLE_EDGES: Graph has 3 double braces (=); maximum allowed is 2.\n  Chosen  : STOP (greedy_q(Q=18.095))\n--- Final Outcome ---\nGraph    : nodes=[0:R, 1:G, 2:M, 3:G, 4:G, 5:G] | edges=[0(R)=1(G), 0(R)=5(G), 1(G)-2(M), 2(M)-3(G), 3(G)-4(G), 4(G)-5(G)]\nSignature: N:GGGGMR|E:0-1,0-2,1-4,2=5,3-4,3=5\nDead-end : False\nValidity : VALID | passed=['C1_CAPACITY', 'C2_NO_VOLATILE_PAIR', 'C3_GLYPH_ANCHOR', 'C4_MODULATOR_BALANCE', 'C5_MAX_DOUBLE_EDGES', 'C6_RING_CLOSURE']\nScore    : 18.2000 (nodes=6.20, edges=3.40, G-M=2.80, cycle=1.00, G-on-cycle=4.80, L-L=-0.00)"
+}
